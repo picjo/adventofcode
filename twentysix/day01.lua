@@ -1,23 +1,22 @@
-local ntab = {}
+local counts = {}
 for line in io.lines("inputs/input01") do
-    if ntab[line] == nil then
-        ntab[line] = 1
-    else
-        ntab[line] = ntab[line] + 1
+    local n = tonumber(line)
+    if n then
+        counts[n] = (counts[n] or 0) + 1
     end
 end
 
-local ntab_array = {}
-for k, v in pairs(ntab) do
-    ntab_array[#ntab_array + 1] = {key = k, value = v}
+local sorted = {}
+for i, v in pairs(counts) do
+    sorted[#sorted + 1] = {id = i, count = v}
 end
 
-table.sort(ntab_array, function(a, b) return a.value > b.value end)
+table.sort(sorted, function(a, b) return a.count > b.count end)
 
-local answer = ntab_array[1].key * ntab_array[2].key * ntab_array[3].key
+assert(#sorted >= 3)
 
+local answer = sorted[1].id * sorted[2].id * sorted[3].id
 print(answer)
 
-answer = ntab_array[#ntab_array].key * ntab_array[#ntab_array-1].key * ntab_array[#ntab_array-2].key
-
+answer = sorted[#sorted].id * sorted[#sorted-1].id * sorted[#sorted-2].id
 print(answer)
